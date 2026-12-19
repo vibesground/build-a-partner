@@ -151,7 +151,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--hot);margin:2px 0}
 <section class="card" aria-labelledby="hsi">
 <div class="step">Step 5 of 7</div>
 <h2 id="hsi">Sightings</h2>
-<p class="sub">Optional. Things your feed might show you. Tick what applies, and the factory will write up the thoughts you wished you had, and the ones you actually had.</p>
+<p class="sub">Optional. Things your feed might show you. Tick what applies, and the factory will write up what you saw and what you actually thought.</p>
 <hr class="cut">
 <div class="chips" id="sights"></div>
 </section>
@@ -303,17 +303,17 @@ var JOBS=[
 {id:'jH',label:'Oh, I keep an eye on my exes. If they are not doing better than me, I chose right. Methodology: vibes.',cost:5}
 ];
 var SIGHTS=[
-{id:'sPlaylist',saw:'a public playlist about being a listener',wish:'How thoughtful. Curated, too.',thought:'Fourteen songs about listening and nobody is listening to the playlist. I played it twice, so technically I am the listener.'},
-{id:'sReads',saw:'a shared reading list called "books that changed me"',wish:'How well read.',thought:'Twelve books. I know that shelf. Mine has a bookmark in chapter two of every one and a lot of potential.'},
-{id:'sRoutine',saw:'a morning routine post: 5am, cold plunge, gratitude journal',wish:'How disciplined.',thought:'I was awake at 5am once. It was not a routine, it was a worry. Respect the branding.'},
-{id:'sIntent',saw:'a long caption that uses the word "intentional" three times',wish:'How mindful.',thought:'Intentional, intentional, intentional. My houseplant is more intentional and nobody gives it a caption.'},
-{id:'sPhoto',saw:'a couple photoshoot, golden hour, matching knits',wish:'How cute.',thought:'The light is doing so much work. My barefaced selfies have never felt more respected.'},
-{id:'sApart',saw:'a couple walking separately and nobody minding',wish:'How healthy.',thought:'I would like to meet the author of that rule book. Not to argue. To borrow it.'},
-{id:'sBiz',saw:'business class seats, photographed from above',wish:'Good for them.',thought:'I once pretended to sit somewhere else to keep the peace. My air miles still have trust issues.'},
-{id:'sMusic',saw:'a sudden taste for very underground music',wish:'Wow, a connoisseur.',thought:'I know that artist. I may have mentioned them in 2023. Credit where it is due: it is a good playlist.'},
-{id:'sBoots',saw:'serious alpine boots, worn to a nice cafe',wish:'What explorers.',thought:'Those soles were made for glaciers and are being used for brunch. I respect the commitment to the bit.'},
-{id:'sListen',saw:'a long public post about becoming a better listener',wish:'How wonderful. Growth.',thought:'I read it twice and I am genuinely delighted. I also have notes. The notes will stay in my Notes app.'},
-{id:'sLunch',saw:'lunch at 3pm, described as freedom',wish:'What a liberated schedule.',thought:'Is hunger a kind of freedom? I had a snack at 1. I am free in a different way.'}
+{id:'sPlaylist',saw:'a public playlist about being a listener',thought:'Fourteen songs about listening and nobody is listening to the playlist. I played it twice, so technically I am the listener.'},
+{id:'sReads',saw:'a shared reading list called "books that changed me"',thought:'Twelve books. I know that shelf. Mine has a bookmark in chapter two of every one and a lot of potential.'},
+{id:'sRoutine',saw:'a morning routine post: 5am, cold plunge, gratitude journal',thought:'I was awake at 5am once. It was not a routine, it was a worry. Respect the branding.'},
+{id:'sIntent',saw:'a long caption that uses the word "intentional" three times',thought:'Intentional, intentional, intentional. My houseplant is more intentional and nobody gives it a caption.'},
+{id:'sPhoto',saw:'a couple photoshoot, golden hour, matching knits',thought:'The light is doing so much work. My barefaced selfies have never felt more respected.'},
+{id:'sApart',saw:'a couple walking separately and nobody minding',thought:'I would like to meet the author of that rule book. Not to argue. To borrow it.'},
+{id:'sBiz',saw:'business class seats, photographed from above',thought:'I once pretended to sit somewhere else to keep the peace. My air miles still have trust issues.'},
+{id:'sMusic',saw:'a sudden taste for very underground music',thought:'I know that artist. I may have mentioned them in 2023. Credit where it is due: it is a good playlist.'},
+{id:'sBoots',saw:'serious alpine boots, worn to a nice cafe',thought:'Those soles were made for glaciers and are being used for brunch. I respect the commitment to the bit.'},
+{id:'sListen',saw:'a long public post about becoming a better listener',thought:'I read it twice and I am genuinely delighted. I also have notes. The notes will stay in my Notes app.'},
+{id:'sLunch',saw:'lunch at 3pm, described as freedom',thought:'Is hunger a kind of freedom? I had a snack at 1. I am free in a different way.'}
 ];
 var WHY=[
 {id:'love',label:'I am in love',alt:'something else?',note:'In love. Rare. The factory checked twice and then needed to sit down.'},
@@ -413,7 +413,7 @@ if(S.ac.length){out.push('Accessories: '+AC.filter(function(a){return has(S.ac,a
 if(S.bm.length){out.push('Benchmarked against the reference model: '+BM.filter(function(a){return has(S.bm,a.id)}).map(function(a){return a.label}).join('; '))}
 if(S.jobs.length){out.push('Unpaid jobs: '+JOBS.filter(function(a){return has(S.jobs,a.id)}).map(function(a){return a.label}).join('; '))}
 var w2=WHY.filter(function(a){return has(S.why,a.id)})[0];if(w2)out.push('Recheck: in love, or '+w2.alt+' '+w2.note);
-SIGHTS.filter(function(a){return has(S.sights,a.id)}).forEach(function(a){out.push('I saw '+a.saw+'. I wished I thought: '+a.wish+' But all I thought was: '+a.thought)});
+SIGHTS.filter(function(a){return has(S.sights,a.id)}).forEach(function(a){out.push('I saw '+a.saw+'. All I thought was: '+a.thought)});
 out.push('','Built at Build-a-Partner. Real partners are not configurable. They come with their own spec sheet. Ask to read it.');
 return out.join('\n');
 }
@@ -431,7 +431,7 @@ var jobSec=S.jobs.length?'<div class="sec"><h3>Job description, unpaid</h3><ul c
 var logSec='';
 if(S.sights.length){
 var pp=pettyPct();
-logSec='<div class="sec"><h3>Thought log</h3><ul class="list">'+SIGHTS.filter(function(a){return has(S.sights,a.id)}).map(function(a){return '<li class="thought"><span class="lg">I saw</span>'+esc(a.saw)+'.<span class="lg">I wished I thought</span>&ldquo;'+esc(a.wish)+'&rdquo;<span class="lg">But all I thought was</span>'+esc(a.thought)+'</li>'}).join('')+'</ul>'+
+logSec='<div class="sec"><h3>Thought log</h3><ul class="list">'+SIGHTS.filter(function(a){return has(S.sights,a.id)}).map(function(a){return '<li class="thought"><span class="lg">I saw</span>'+esc(a.saw)+'.<span class="lg">All I thought was</span>'+esc(a.thought)+'</li>'}).join('')+'</ul>'+
 '<div class="fuel"><div class="fl"><span>Precise pettiness '+pp+'%</span><span>Appreciation '+(100-pp)+'%</span></div><div class="t"><i style="width:'+pp+'%"></i></div><p class="aside">Fuel mix: highly efficient. Letting go is lovely. This also works.</p></div></div>';
 }
 var wy=WHY.filter(function(a){return has(S.why,a.id)})[0];
@@ -463,7 +463,7 @@ r.cons.forEach(function(c){msgs.push('Resolving contradiction: '+c.t+'.')});
 if(S.bm.length||S.jobs.length)msgs.push('Loading the reference model. Benchmarking.');
 if(has(S.jobs,'jH'))msgs.push('Checking how the reference model is doing. Do not look. Looked.');
 if(S.why.length)msgs.push('Rechecking whether this is love. The factory is being very quiet about it.');
-if(S.sights.length)msgs.push('Drafting '+S.sights.length+' thought'+(S.sights.length>1?'s':'')+' you wished you had.');
+if(S.sights.length)msgs.push('Drafting '+S.sights.length+' thought'+(S.sights.length>1?'s':'')+' you actually had.');
 msgs.push('Checking whether this person exists. Consulting the dating apps. Consulting the dating apps again.');
 var i=0;
 function next(){
