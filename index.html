@@ -87,7 +87,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--hot);margin:2px 0}
 <hr class="cut">
 <div class="ctl">
 <div class="top2"><label for="height">Listed height</label><span class="cost" id="hCost">0 pts</span></div>
-<input type="range" id="height" min="150" max="200" step="1" value="176">
+<input type="range" id="height" min="140" max="200" step="1" value="176">
 <div class="ends"><span id="hVal" class="val">176 cm</span><span>Actual height may differ by 5 cm. See: dating apps.</span></div>
 </div>
 </section>
@@ -280,7 +280,7 @@ var AC=[
 {id:'mum',label:'Gets along with your mum on first meeting',cost:10,owe:'get along with their mum too. She has opinions as well.'},
 {id:'plan5',label:'Shares a five-year plan and asks about yours',cost:6,owe:'have an answer. "Survive" counts only once.'},
 {id:'noapps',label:'Has never used a dating app',cost:8,owe:'tell the "how did you meet" story at every wedding.'},
-{id:'noExes',label:'Zero exes, zero baggage',cost:15,owe:'unclench about your own exes first.'},
+{id:'baggage',label:'Baggage aligned with yours. Doable. Carry-on size.',cost:5,owe:'lift your end of their bag when it is heavy. They lift yours. Nobody gets a porter.'},
 {id:'plain',label:'Talks feelings in plain words, no jargon',cost:6,owe:'say "that hurt" instead of handing down a diagnosis.'}
 ];
 var BM=[
@@ -312,7 +312,7 @@ var WHY=[
 {id:'chosen',label:'Just wanting to be chosen, so I feel worthy',alt:'just wanting to be picked so you can feel worthy?',note:'Different things. Nobody sells worthy at checkout. We looked.'},
 {id:'lasts',label:'Just wanting this to last, so I look successful and lovable',alt:'just wanting the relationship to last so you look successful and lovable?',note:'Different things. Nobody gets promoted for an anniversary. HR checked.'},
 {id:'notleft',label:'Just wanting to be the one who does not get left, unlike last time',alt:'just wanting to be the one who does not get left like the ones before?',note:'Different things. The partner was not at the last one. They cannot be billed for it.'},
-{id:'like',label:'Honestly, I just like them. Weird.',alt:'just liking them?',note:'Weird, but allowed. Filed under suspiciously healthy.'}
+{id:'like',label:'I like the way they make me feel about myself.',alt:'just liking the way they make you feel about yourself?',note:'Different things, and a decent start. A mirror does this too, but it cannot cook.'}
 ];
 var DEF={sl:{funny:5,hot:5,smart:5,creative:5},me:{funny:9,hot:9,smart:9,creative:9},h:176,ac:[],bm:[],jobs:[],sights:[],why:[],name:''};
 var S=null,flash={},$=function(i){return document.getElementById(i)};
@@ -415,7 +415,7 @@ var r=calc(),v=verdict(r),nm=S.name.trim()||'Unnamed partner',top=topSlider();v.
 var batch='BATCH '+(String(r.used*37+S.ac.length*11).padStart(5,'0'));
 var specs=allSliders().map(function(s){var val=S.sl[s.id],me=S.me[s.id];return '<div class="spec"><span>'+s.label+'</span><span class="t"><i style="width:'+(val*10)+'%"></i><b style="left:calc('+(me*10)+'% - 1.5px)"></b></span><span class="n">'+val+'</span></div>'}).join('')+
 '<div class="spec"><span>Original</span><span class="t"><i style="width:0%"></i></span><span class="n">0</span></div>'+
-'<div class="spec"><span>Listed height</span><span class="t"><i style="width:'+Math.round((S.h-150)*2)+'%"></i></span><span class="n">'+S.h+'</span></div>';
+'<div class="spec"><span>Listed height</span><span class="t"><i style="width:'+Math.round((S.h-140)/60*100)+'%"></i></span><span class="n">'+S.h+'</span></div>';
 var cons=r.cons.length?'<div class="sec"><h3>Known contradictions</h3><ul class="list">'+r.cons.map(function(c){return '<li><b>'+esc(c.t)+'</b>'+esc(c.n)+'</li>'}).join('')+'</ul></div>':'';
 var acc=S.ac.length?'<div class="sec"><h3>Accessories included</h3><ul class="list">'+AC.filter(function(a){return has(S.ac,a.id)}).map(function(a){return '<li>'+esc(a.label)+'</li>'}).join('')+'</ul></div>':'';
 var bmSec=S.bm.length?'<div class="sec"><h3>Benchmarked against the reference model</h3><ul class="list">'+BM.filter(function(a){return has(S.bm,a.id)}).map(function(a){return '<li>'+esc(a.label)+'</li>'}).join('')+'</ul></div>':'';
@@ -450,7 +450,7 @@ var r=calc(),top=topSlider(),line=$('line'),log=$('lineLog');
 $('result').hidden=true;$('copyBox').hidden=true;
 $('go').disabled=true;line.hidden=false;log.innerHTML='';
 var msgs=['Warming up the workshop. Smells like fresh ambition.','Stuffing in '+S.sl[top.id]+' parts '+top.label.toLowerCase()+'. Checking it stays below your level.','Sourcing "Original". Out of stock. Substituting: airport scene.'];
-if(has(S.ac,'noExes'))msgs.push('Removing the ex. All of them.');
+if(has(S.ac,'baggage'))msgs.push('Checking the baggage. Yours and theirs. Both fit the overhead locker.');
 r.cons.forEach(function(c){msgs.push('Resolving contradiction: '+c.t+'.')});
 if(S.bm.length||S.jobs.length)msgs.push('Loading the reference model. Benchmarking.');
 if(has(S.jobs,'jH'))msgs.push('Checking how the reference model is doing. Do not look. Looked.');
