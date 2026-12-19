@@ -158,8 +158,8 @@ input[type=range]{width:100%;height:34px;accent-color:var(--hot);margin:2px 0}
 
 <section class="card" aria-labelledby="hwhy">
 <div class="step">Step 6 of 7</div>
-<h2 id="hwhy">Reason for purchase</h2>
-<p class="sub">Customs needs a reason for purchase. Honest answers only. Nobody is checking except you.</p>
+<h2 id="hwhy">Recheck</h2>
+<p class="sub">One more check before the box is sealed. Are you in love, or is it something else? Pick the one that sounds like you. Nobody is checking except you.</p>
 <hr class="cut">
 <div class="chips" id="why"></div>
 </section>
@@ -308,11 +308,11 @@ var SIGHTS=[
 {id:'sLunch',saw:'lunch at 3pm, described as freedom',wish:'What a liberated schedule.',thought:'Is hunger a kind of freedom? I had a snack at 1. I am free in a different way.'}
 ];
 var WHY=[
-{id:'love',label:'I am in love',note:'Rare. The factory checked twice and then needed to sit down.'},
-{id:'chosen',label:'I want to be chosen, so I feel worthy',note:'Being in love, or just wanting to be picked so you can feel worthy? Different things. Nobody sells worthy at checkout. We looked.'},
-{id:'lasts',label:'I want this to last, so I look successful and lovable',note:'Being in love, or just wanting the relationship to last so you look successful and lovable? Different things. Nobody gets promoted for an anniversary. HR checked.'},
-{id:'notleft',label:'I want to be the one who does not get left, unlike last time',note:'Being in love, or just wanting to be the one who does not get left like the ones before? Different things. The partner was not at the last one. They cannot be billed for it.'},
-{id:'like',label:'Honestly, I just like them. Weird.',note:'Weird, but allowed. Filed under suspiciously healthy.'}
+{id:'love',label:'I am in love',alt:'something else?',note:'In love. Rare. The factory checked twice and then needed to sit down.'},
+{id:'chosen',label:'Just wanting to be chosen, so I feel worthy',alt:'just wanting to be picked so you can feel worthy?',note:'Different things. Nobody sells worthy at checkout. We looked.'},
+{id:'lasts',label:'Just wanting this to last, so I look successful and lovable',alt:'just wanting the relationship to last so you look successful and lovable?',note:'Different things. Nobody gets promoted for an anniversary. HR checked.'},
+{id:'notleft',label:'Just wanting to be the one who does not get left, unlike last time',alt:'just wanting to be the one who does not get left like the ones before?',note:'Different things. The partner was not at the last one. They cannot be billed for it.'},
+{id:'like',label:'Honestly, I just like them. Weird.',alt:'just liking them?',note:'Weird, but allowed. Filed under suspiciously healthy.'}
 ];
 var DEF={sl:{funny:5,hot:5,smart:5,creative:5},me:{funny:9,hot:9,smart:9,creative:9},h:176,ac:[],bm:[],jobs:[],sights:[],why:[],name:''};
 var S=null,flash={},$=function(i){return document.getElementById(i)};
@@ -404,7 +404,7 @@ var out=['BUILD-A-PARTNER SPEC SHEET','Model: '+nm+' Mk.'+r.used+', the '+top.la
 if(S.ac.length){out.push('Accessories: '+AC.filter(function(a){return has(S.ac,a.id)}).map(function(a){return a.label}).join('; '))}
 if(S.bm.length){out.push('Benchmarked against the reference model: '+BM.filter(function(a){return has(S.bm,a.id)}).map(function(a){return a.label}).join('; '))}
 if(S.jobs.length){out.push('Unpaid jobs: '+JOBS.filter(function(a){return has(S.jobs,a.id)}).map(function(a){return a.label}).join('; '))}
-var w2=WHY.filter(function(a){return has(S.why,a.id)})[0];if(w2)out.push('Reason for purchase: '+w2.label+'. '+w2.note);
+var w2=WHY.filter(function(a){return has(S.why,a.id)})[0];if(w2)out.push('Recheck: in love, or '+w2.alt+' '+w2.note);
 SIGHTS.filter(function(a){return has(S.sights,a.id)}).forEach(function(a){out.push('I saw '+a.saw+'. I wished I thought: '+a.wish+' But all I thought was: '+a.thought)});
 out.push('','Built at Build-a-Partner. Real partners are not configurable. They come with their own spec sheet. Ask to read it.');
 return out.join('\n');
@@ -427,7 +427,7 @@ logSec='<div class="sec"><h3>Thought log</h3><ul class="list">'+SIGHTS.filter(fu
 '<div class="fuel"><div class="fl"><span>Precise pettiness '+pp+'%</span><span>Appreciation '+(100-pp)+'%</span></div><div class="t"><i style="width:'+pp+'%"></i></div><p class="aside">Fuel mix: highly efficient. Letting go is lovely. This also works.</p></div></div>';
 }
 var wy=WHY.filter(function(a){return has(S.why,a.id)})[0];
-var whySec='<div class="sec"><h3>Reason for purchase</h3><ul class="list"><li><b>'+(wy?esc(wy.label):'Not declared')+'</b>'+(wy?esc(wy.note):'Customs will ask again later, probably at 2am.')+'</li></ul></div>';
+var whySec='<div class="sec"><h3>Recheck</h3><ul class="list"><li><b>In love, or '+(wy?esc(wy.alt):'something else?')+'</b>'+(wy?esc(wy.note):'Not declared. We will ask again later, probably at 2am.')+'</li></ul></div>';
 var owes=[];
 allSliders().forEach(function(s){if(S.sl[s.id]>=7)owes.push({t:s.label+' at '+S.sl[s.id],o:s.owe})});
 owes.push({t:'Original, locked at 0',o:'say yes to the airport proposal. It will be exactly like the film.'});
@@ -454,7 +454,7 @@ if(has(S.ac,'noExes'))msgs.push('Removing the ex. All of them.');
 r.cons.forEach(function(c){msgs.push('Resolving contradiction: '+c.t+'.')});
 if(S.bm.length||S.jobs.length)msgs.push('Loading the reference model. Benchmarking.');
 if(has(S.jobs,'jH'))msgs.push('Checking how the reference model is doing. Do not look. Looked.');
-if(S.why.length)msgs.push('Customs is reading your reason for purchase. Customs is being very quiet about it.');
+if(S.why.length)msgs.push('Rechecking whether this is love. The factory is being very quiet about it.');
 if(S.sights.length)msgs.push('Drafting '+S.sights.length+' thought'+(S.sights.length>1?'s':'')+' you wished you had.');
 msgs.push('Checking whether this person exists. Consulting the dating apps. Consulting the dating apps again.');
 var i=0;
