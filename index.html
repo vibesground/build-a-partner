@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-a-Partner</title>
+<meta name="claude:search" content="A satirical build-your-own-partner workshop in the style of toy packaging, where your ex is uploaded as the reference model to beat and your feed supplies the petty thoughts. You spend 100 Compromise Points on height, personality sliders and accessories, take refunds by accepting defects, then get a spec sheet that says whether your partner exists. Pink, neo-brutalist, mobile friendly; also like Build-A-Bear for dating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* layout idea: a toy-packaging box. hard shadows, dashed cut lines, one hot-red alarm colour */
+:root{--bg:#ffd3e6;--paper:#fffdf9;--ink:#1b1740;--mute:#5d5882;--hot:#ff4b2b;--lime:#d6f25a;--sky:#9ad7ff;
+--display:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;--body:'Schibsted Grotesk',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{max-width:760px;margin:0 auto;padding:28px 18px 18px;position:relative}
+.top .tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:2px dashed var(--ink);border-radius:99px;padding:5px 12px;background:var(--paper)}
+.top h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw,84px);line-height:.92;margin:16px 0 14px;letter-spacing:-.01em}
+.top h1 sup{font-family:var(--mono);font-size:.22em;vertical-align:top;position:relative;top:.4em;margin-left:4px}
+.top .lede{font-size:19px;max-width:30em}
+.top .sticker{position:absolute;right:14px;top:18px;width:104px;height:104px;border-radius:50%;background:var(--lime);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:11px;line-height:1.15;font-weight:500;transform:rotate(12deg);padding:10px;text-transform:uppercase}
+.top .sticker b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
+@media (max-width:560px){.top .sticker{position:static;margin:14px 0 0;transform:rotate(-4deg)}}
+</style>
+<span class="tag">Workshop No. 1 &middot; Assembly required</span>
+<h1>Build-a-<br>Partner<sup>TM</sup></h1>
+<p class="lede">Assemble your ideal person in seven easy steps. Batteries not included. Feelings not included either. Assembly takes one afternoon. Acceptance takes longer.</p>
+<div class="sticker" aria-label="Now with 40 percent fewer red flags. We renamed them quirks."><span><b>-40%</b>red flags*</span></div>
+</header>
+
+<div class="meter" id="meter" role="status" aria-live="polite">
+<style>
+.meter{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--ink)}
+.meter .in{max-width:760px;margin:0 auto;padding:10px 18px 12px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.meter .big{font-family:var(--display);font-size:30px;letter-spacing:0;line-height:1;text-transform:none}
+.meter .bar{height:14px;border-radius:99px;background:#3a3566;margin-top:7px;overflow:hidden;border:2px solid var(--paper)}
+.meter .fill{height:100%;width:0;background:var(--lime);transition:width .25s,background .25s}
+.meter.over .fill{background:var(--hot)}
+.meter.over .big{color:#ff9d88}
+</style>
+<div class="in">
+<div class="row"><span>Compromise Points left</span><span id="mUsed">0 / 100 spent</span></div>
+<div class="row"><span class="big" id="mLeft">100</span><span id="mNote">Every trait costs something.</span></div>
+<div class="bar"><div class="fill" id="mFill"></div></div>
+</div>
+</div>
+
+<main class="wrap" id="builder">
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 40px;display:flex;flex-direction:column;gap:22px}
+.card{background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px 20px 24px}
+.card .step{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.card h2{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05;margin:4px 0 6px}
+.card .sub{color:var(--mute);margin-bottom:18px;max-width:34em}
+.cut{border:none;border-top:2.5px dashed var(--ink);margin:0 0 18px;opacity:.35}
+</style>
+
+<section class="card" aria-labelledby="h1s">
+<style>
+.ctl{display:grid;gap:4px;padding:14px 0;border-top:1.5px solid #e6e1f2}
+.ctl:first-of-type{border-top:none;padding-top:0}
+.ctl .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ctl label{font-weight:800}
+.ctl .cost{font-family:var(--mono);font-size:13px;white-space:nowrap;background:var(--lime);border:1.5px solid var(--ink);border-radius:99px;padding:1px 9px}
+.ctl .ends{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mute)}
+.ctl .ends span:last-child{text-align:right}
+.ctl .val{font-family:var(--mono);font-size:13px;color:var(--ink)}
+input[type=range]{width:100%;height:34px;accent-color:var(--hot);margin:2px 0}
+.note{margin-top:6px;font-size:14px;color:var(--mute)}
+</style>
+<div class="step">Step 1 of 7</div>
+<h2 id="h1s">Frame</h2>
+<p class="sub">The chassis. Tall costs extra. We do not make the rules, we only print them.</p>
+<hr class="cut">
+<div class="ctl">
+<div class="top2"><label for="height">Listed height</label><span class="cost" id="hCost">0 pts</span></div>
+<input type="range" id="height" min="150" max="200" step="1" value="176">
+<div class="ends"><span id="hVal" class="val">176 cm</span><span>Actual height may differ by 5 cm. See: dating apps.</span></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h2s">
+<div class="step">Step 2 of 7</div>
+<h2 id="h2s">Stuffing</h2>
+<p class="sub">Personality. Every trait is capped at your own level, because nobody in this relationship is getting out-shone. Set your level under each slider. Be honest.</p>
+<hr class="cut">
+<div id="sliders"></div>
+<div id="cons"></div>
+<style>
+#cons{display:grid;gap:10px;margin-top:6px}
+.you{display:grid;grid-template-columns:2.4em 1fr 1.6em;align-items:center;gap:8px;margin-top:2px;font-family:var(--mono);font-size:12px}
+.you input[type=range]{accent-color:var(--ink);height:24px}
+.cap{font-size:13.5px;color:var(--mute)}
+.cap.hit{color:var(--hot);font-weight:600}
+.locked{opacity:.95}
+.locked input[type=range]{accent-color:#9a96b5}
+.surcharge{border:2px solid var(--hot);border-radius:12px;background:#fff0ec;padding:10px 12px;font-size:15px}
+.surcharge b{color:var(--hot);font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:block}
+</style>
+</section>
+
+<section class="card" aria-labelledby="h3s">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:11px 14px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .12s}
+.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip .c{font-family:var(--mono);font-size:13px;white-space:nowrap;border:1.5px solid var(--ink);border-radius:99px;padding:1px 9px;background:var(--lime)}
+.chip[aria-pressed=true]{background:var(--sky)}
+.chip[aria-pressed=true] .c{background:var(--paper)}
+@media (min-width:640px){.chip{width:calc(50% - 5px)}}
+</style>
+<div class="step">Step 3 of 7</div>
+<h2 id="h3s">Accessories</h2>
+<p class="sub">Sold separately, so tick what you want. Everything here has a catch. The catch is you.</p>
+<hr class="cut">
+<div class="chips" id="acc"></div>
+</section>
+
+<section class="card" aria-labelledby="hbm">
+<style>
+.grp{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.grp::after{content:"";flex:1;border-top:1.5px dashed var(--ink);opacity:.4}
+.grp.first{margin-top:0}
+.chip.job .c,.chip.sight .c,.chip.why .c{background:#e4d4ff}
+.chip.job[aria-pressed=true],.chip.sight[aria-pressed=true],.chip.why[aria-pressed=true]{background:#e4d4ff}
+.chip.job[aria-pressed=true] .c,.chip.sight[aria-pressed=true] .c,.chip.why[aria-pressed=true] .c{background:var(--paper)}
+</style>
+<div class="step">Step 4 of 7</div>
+<h2 id="hbm">Benchmarking</h2>
+<p class="sub">Optional. Upload your ex as the reference model. The factory will try to beat it, and will also hire your partner for a few extra jobs. No extra pay, great exposure.</p>
+<hr class="cut">
+<div class="grp first">Beat the reference model</div>
+<div class="chips" id="bm"></div>
+<div class="grp">Jobs, unpaid</div>
+<div class="chips" id="jobs"></div>
+</section>
+
+<section class="card" aria-labelledby="hsi">
+<div class="step">Step 5 of 7</div>
+<h2 id="hsi">Sightings</h2>
+<p class="sub">Optional. Things your feed might show you. Tick what applies, and the factory will write up the thoughts you wished you had, and the ones you actually had.</p>
+<hr class="cut">
+<div class="chips" id="sights"></div>
+</section>
+
+<section class="card" aria-labelledby="hwhy">
+<div class="step">Step 6 of 7</div>
+<h2 id="hwhy">Reason for purchase</h2>
+<p class="sub">Customs needs a reason for purchase. Honest answers only. Nobody is checking except you.</p>
+<hr class="cut">
+<div class="chips" id="why"></div>
+</section>
+
+<section class="card" aria-labelledby="h5s">
+<style>
+.nameRow{display:grid;gap:8px;margin-bottom:18px}
+.nameRow label{font-weight:800}
+.nameRow input{width:100%;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--paper);font-size:18px}
+.go{width:100%;cursor:pointer;border:2.5px solid var(--ink);border-radius:16px;background:var(--hot);color:#fff;font-family:var(--display);font-size:28px;padding:14px 18px;box-shadow:5px 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.go[disabled]{opacity:.6;cursor:progress}
+.go small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;opacity:.9;margin-top:2px}
+</style>
+<div class="step">Step 7 of 7</div>
+<h2 id="h5s">Name tag</h2>
+<p class="sub">Every partner needs a name before the stitching starts. Nicknames allowed. Your ex's name is not.</p>
+<hr class="cut">
+<div class="nameRow">
+<label for="pname">Name (nickname allowed)</label>
+<input type="text" id="pname" maxlength="24" placeholder="e.g. Jamie" autocomplete="off">
+</div>
+<button class="go" id="go" type="button">Assemble my partner<small id="goNote">Fits the budget. For now.</small></button>
+</section>
+
+<section class="card" id="line" hidden aria-live="polite">
+<style>
+#line .belt{height:18px;border:2.5px solid var(--ink);border-radius:99px;background:repeating-linear-gradient(135deg,var(--lime) 0 14px,var(--paper) 14px 28px);background-size:40px 40px;animation:belt .8s linear infinite;margin:6px 0 14px}
+@keyframes belt{to{background-position:40px 0}}
+#line ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-family:var(--mono);font-size:14px}
+#line li::before{content:"> ";color:var(--hot)}
+</style>
+<div class="step">Workshop floor</div>
+<h2>Assembling&hellip;</h2>
+<div class="belt" aria-hidden="true"></div>
+<ul id="lineLog"></ul>
+</section>
+
+<section id="result" hidden aria-labelledby="rTitle">
+<style>
+#result .sheet{background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.sheet .hd{background:var(--ink);color:var(--paper);padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sheet .hd .k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.sheet .hd h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,8vw,40px);line-height:1;margin-top:4px;overflow-wrap:anywhere}
+.sheet .hd .batch{font-family:var(--mono);font-size:11px;text-align:right;opacity:.8;white-space:nowrap}
+.sheet .body{padding:20px;display:grid;gap:22px}
+.verdict{position:relative;border:3px solid var(--hot);border-radius:14px;padding:14px 16px 14px;background:#fff0ec}
+.verdict.human{border-color:#2f8f4e;background:#eaf9ee}
+.verdict.almost{border-color:#b27a00;background:#fff6dc}
+.verdict .stamp{font-family:var(--display);font-size:clamp(26px,7vw,36px);line-height:1;color:var(--hot);transform:rotate(-2deg);transform-origin:left}
+.verdict.human .stamp{color:#2f8f4e}
+.verdict.almost .stamp{color:#b27a00}
+.verdict p{margin-top:8px}
+.odds{font-family:var(--mono);font-size:14px;margin-top:10px;border-top:1.5px dashed currentColor;padding-top:10px}
+.sec h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.specs{display:grid;gap:8px}
+.spec{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 2.2em;gap:10px;align-items:center;font-size:15px}
+.spec .t{height:10px;border-radius:99px;background:#e9e4f6;overflow:hidden}
+.spec .t{position:relative}
+.spec .t i{display:block;height:100%;background:var(--ink)}
+.spec .t b{position:absolute;top:0;bottom:0;width:3px;background:var(--hot)}
+.spec .n{font-family:var(--mono);font-size:13px;text-align:right}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{padding:10px 12px;border:1.5px solid #d9d3ea;border-radius:12px;font-size:15.5px}
+.list li b{display:block;font-size:15px}
+.list.terms li{border-style:dashed;border-color:var(--ink)}
+.thought{display:grid;gap:2px}
+.thought .lg{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.thought .lg:first-child{margin-top:0}
+.aside{margin-top:10px;font-size:14.5px;color:var(--mute)}
+.fuel{margin-top:14px}
+.fuel .fl{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;margin-bottom:6px}
+.fuel .t{height:12px;border-radius:99px;background:var(--lime);border:2px solid var(--ink);overflow:hidden}
+.fuel .t i{display:block;height:100%;background:var(--hot)}
+.fine{font-size:14px;color:var(--mute);border-top:2.5px dashed var(--ink);padding-top:16px;display:grid;gap:12px}
+.fine p strong{color:var(--ink)}
+.barcode{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px);border-radius:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{cursor:pointer;border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:11px 18px;font-weight:800;box-shadow:4px 4px 0 var(--ink)}
+.btn.solid{background:var(--lime)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+#copyBox{width:100%;min-height:150px;margin-top:14px;border:2px solid var(--ink);border-radius:12px;padding:10px;font-family:var(--mono);font-size:13px;background:var(--paper)}
+</style>
+<div class="sheet" id="sheet"></div>
+<div class="acts">
+<button class="btn solid" id="copy" type="button">Copy spec sheet</button>
+<button class="btn" id="again" type="button">Rebuild</button>
+</div>
+<textarea id="copyBox" readonly hidden aria-label="Spec sheet text"></textarea>
+</section>
+</main>
+
+<footer class="foot">
+<style>
+.foot{max-width:760px;margin:0 auto;padding:6px 18px 48px;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--ink);opacity:.8}
+</style>
+<p>*We renamed them quirks. Build-a-Partner is a joke and a workshop of one. No partners were harmed, stuffed or returned in the making of this page. Humans are sold separately and have never once come with a manual. Any resemblance to an actual ex is entirely your own doing.</p>
+</footer>
+
+<script>
+(function(){
+var BUDGET=100;
+var SL=[
+{id:'funny',label:'Funny',cost:3,lo:'Laughs at yours',hi:'Nearly as funny as you',cap:'They cannot be funnier than you. They may laugh at full volume.',owe:'laugh at the same story the fourth time.'},
+{id:'hot',label:'Hot',cost:3,lo:'Grows on you',hi:'Stops traffic, never above you',cap:'They cannot be hotter than you. A very close second is fine, in poor lighting.',owe:'be seen by them first thing in the morning, no filter.'},
+{id:'smart',label:'Smart',cost:3,lo:'Asks good questions',hi:'Knows things, lets you win the quiz',cap:'They cannot be smarter than you. They may be better at tax.',owe:'lose the pub quiz at least once, graciously.'},
+{id:'creative',label:'Creative',cost:3,lo:'Follows the recipe',hi:'Plans the surprise, borrows your idea',cap:'They cannot be more creative than you. They may carry the glue gun.',owe:'go to the pottery class. Both of you will say it was lovely.'}
+];
+var AC=[
+{id:'feel',label:'Makes you feel amazing, regardless of the actual reality',cost:9,owe:'ask no follow-up questions about the actual reality. Reality has been asked to wait outside.'},
+{id:'mature',label:'Has seen a therapist for under a year and comes across as deeply emotionally mature',cost:6,owe:'say "wow, so mature" once a dinner, even when they are describing a sandwich.'},
+{id:'dog',label:'Has a dog that likes you at once',cost:4,owe:'walk the dog in the rain. Yes, you. The dog has already picked a side.'},
+{id:'home',label:'Owns the home outright, no mortgage',cost:14,owe:'nod through a renovation quote without saying "for that price?"'},
+{id:'books',label:'Reads actual books, not only headlines',cost:5,owe:'discuss the book. The whole book.'},
+{id:'cook',label:'Cooks, and cleans as they go',cost:7,owe:'wash up without being asked on the days they cooked.'},
+{id:'bcm',label:'Knows the best bak chor mee stall and shares it',cost:3,owe:'queue 45 minutes with them and call it a date.'},
+{id:'japan',label:'Has been to Japan twice and has not said so',cost:3,owe:'hear about the third trip.'},
+{id:'mum',label:'Gets along with your mum on first meeting',cost:10,owe:'get along with their mum too. She has opinions as well.'},
+{id:'plan5',label:'Shares a five-year plan and asks about yours',cost:6,owe:'have an answer. "Survive" counts only once.'},
+{id:'noapps',label:'Has never used a dating app',cost:8,owe:'tell the "how did you meet" story at every wedding.'},
+{id:'noExes',label:'Zero exes, zero baggage',cost:15,owe:'unclench about your own exes first.'},
+{id:'plain',label:'Talks feelings in plain words, no jargon',cost:6,owe:'say "that hurt" instead of handing down a diagnosis.'}
+];
+var BM=[
+{id:'photo',label:'Has one back-revealing photo. The ex had one first, months earlier. Release schedule: staggered.',cost:8,owe:'pose in the good light, then say "this old thing?"'},
+{id:'review',label:"Writes restaurant reviews that suddenly have nuance, just like your ex's. Notes of oak. Finish: lingering.",cost:4,owe:'be reviewed in return. Four stars, "complex, slightly overpriced, finish of unresolved tension".'},
+{id:'words',label:'Uses the same words your ex used. Treat it as a licensing issue.',cost:4,owe:'not flinch at a familiar phrase, or file the flinch as a loving homage.'}
+];
+var JOBS=[
+{id:'jA',label:'Oh, we spend every day together and I am fine. Unbothered. Moisturised.',cost:3},
+{id:'jB',label:'Oh, they go off with their friends and I am fine. Look at me, being fine.',cost:3},
+{id:'jC',label:'Oh, we go to the festival that used to ruin me. I wear the wristband like a medal.',cost:4},
+{id:'jD',label:'Oh, they say I am the best. Noted. Filed. Will quote at my next review.',cost:3},
+{id:'jE',label:'Oh, we have done every city in Asia Pacific. The spreadsheet says: ring.',cost:6},
+{id:'jF',label:'Oh, the US trip went badly. We go back and it is erased, like a bad Wikipedia edit.',cost:5},
+{id:'jG',label:'Oh, the bad trip was a, b, c and d. Jet lag, mostly. Nobody\'s fault. Case dismissed.',cost:4},
+{id:'jH',label:'Oh, I keep an eye on my exes. If they are not doing better than me, I chose right. Methodology: vibes.',cost:5}
+];
+var SIGHTS=[
+{id:'sPhoto',saw:'a couple photoshoot, golden hour, matching knits',wish:'How cute.',thought:'The light is doing so much work. My barefaced selfies have never felt more respected.'},
+{id:'sApart',saw:'a couple walking separately and nobody minding',wish:'How healthy.',thought:'I would like to meet the author of that rule book. Not to argue. To borrow it.'},
+{id:'sBiz',saw:'business class seats, photographed from above',wish:'Good for them.',thought:'I once pretended to sit somewhere else to keep the peace. My air miles still have trust issues.'},
+{id:'sMusic',saw:'a sudden taste for very underground music',wish:'Wow, a connoisseur.',thought:'I know that artist. I may have mentioned them in 2023. Credit where it is due: it is a good playlist.'},
+{id:'sBoots',saw:'serious alpine boots, worn to a nice cafe',wish:'What explorers.',thought:'Those soles were made for glaciers and are being used for brunch. I respect the commitment to the bit.'},
+{id:'sListen',saw:'a long public post about becoming a better listener',wish:'How wonderful. Growth.',thought:'I read it twice and I am genuinely delighted. I also have notes. The notes will stay in my Notes app.'},
+{id:'sLunch',saw:'lunch at 3pm, described as freedom',wish:'What a liberated schedule.',thought:'Is hunger a kind of freedom? I had a snack at 1. I am free in a different way.'}
+];
+var WHY=[
+{id:'love',label:'I am in love',note:'Rare. The factory ran the check twice and it held.'},
+{id:'chosen',label:'I want to be chosen, so I feel worthy',note:'Worth does not come as a limited edition, and nobody can issue it at checkout. Not even the factory.'},
+{id:'lasts',label:'I want this to last, so I look successful and lovable',note:'A relationship is not a LinkedIn post. Nobody gets endorsed for skills.'},
+{id:'notleft',label:'I want to be the one who does not get left, unlike last time',note:'The partner has no access to last time\'s records and cannot repair them. They can only turn up this time.'},
+{id:'like',label:'Honestly, I just like them. Weird.',note:'The factory has no category for this. Filed under "suspiciously healthy".'}
+];
+var DEF={sl:{funny:5,hot:5,smart:5,creative:5},me:{funny:9,hot:9,smart:9,creative:9},h:176,ac:[],bm:[],jobs:[],sights:[],why:[],name:''};
+var S=null,flash={},$=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function has(a,id){return a.indexOf(id)>-1}
+
+function sliderHTML(s){
+return '<div class="top2"><label for="sl_'+s.id+'">'+s.label+'</label><span class="cost" id="sc_'+s.id+'">0 pts</span></div>'+
+'<input type="range" id="sl_'+s.id+'" data-id="'+s.id+'" min="0" max="10" step="1" value="5">'+
+'<div class="ends"><span>'+s.lo+'</span><span id="sv_'+s.id+'" class="val">5</span><span>'+s.hi+'</span></div>'+
+'<div class="you"><label for="me_'+s.id+'">You</label><input type="range" id="me_'+s.id+'" data-id="'+s.id+'" min="0" max="10" step="1" value="9" aria-label="Your own level of '+s.label.toLowerCase()+'"><span class="val" id="mv_'+s.id+'">9</span></div>'+
+'<div class="cap" id="cap_'+s.id+'">'+s.cap+'</div>';
+}
+function buildControls(){
+var host=$('sliders');host.innerHTML='';
+SL.forEach(function(s){var d=document.createElement('div');d.className='ctl';d.innerHTML=sliderHTML(s);host.appendChild(d)});
+var lk=document.createElement('div');lk.className='ctl locked';
+lk.innerHTML='<div class="top2"><label for="sl_original">Original</label><span class="cost">0 pts</span></div><input type="range" id="sl_original" min="0" max="10" value="0" disabled><div class="ends"><span>Template: Standard Romance v1</span><span class="val">0 / 10</span><span>Airport, rain, a run</span></div><div class="cap hit">Locked. Not available, because you prefer templated love. (The template has a rain scene. It tested well.)</div>';
+host.appendChild(lk);
+$('acc').innerHTML=AC.map(function(a){return '<button type="button" class="chip" data-k="ac" data-id="'+a.id+'" aria-pressed="false"><span>'+a.label+'</span><span class="c">+'+a.cost+'</span></button>'}).join('');
+$('bm').innerHTML=BM.map(function(a){return '<button type="button" class="chip" data-k="bm" data-id="'+a.id+'" aria-pressed="false"><span>'+a.label+'</span><span class="c">+'+a.cost+'</span></button>'}).join('');
+$('jobs').innerHTML=JOBS.map(function(a){return '<button type="button" class="chip job" data-k="jobs" data-id="'+a.id+'" aria-pressed="false"><span>'+a.label+'</span><span class="c">+'+a.cost+'</span></button>'}).join('');
+$('why').innerHTML=WHY.map(function(a){return '<button type="button" class="chip why" data-k="why" data-id="'+a.id+'" aria-pressed="false"><span>'+a.label+'</span><span class="c">free</span></button>'}).join('');
+$('sights').innerHTML=SIGHTS.map(function(a){return '<button type="button" class="chip sight" data-k="sights" data-id="'+a.id+'" aria-pressed="false"><span>Saw: '+a.saw+'</span><span class="c">+1</span></button>'}).join('');
+}
+function allSliders(){return SL}
+
+function calc(){
+var used=0,cons=[];
+allSliders().forEach(function(s){used+=S.sl[s.id]*s.cost});
+var hc=Math.max(0,Math.round((S.h-168)/2.5));used+=hc;
+if(SL.every(function(s){return S.sl[s.id]===S.me[s.id]}))cons.push({t:'The Mirror',n:'Exactly as funny, hot, smart and creative as you. Dinner conversation will be a standoff.',c:8});
+if(S.bm.length>=2&&S.sl.smart>=7)cons.push({t:'Brilliant, moonlighting as a closing argument',n:'Very smart, currently employed against someone who is not in the room.',c:6});
+if(S.sl.creative>=7&&has(S.ac,'plan5'))cons.push({t:'The Scheduled Muse',n:'Will block out Thursday 7pm for inspiration.',c:5});
+cons.forEach(function(c){used+=c.c});
+AC.forEach(function(a){if(has(S.ac,a.id))used+=a.cost});
+BM.forEach(function(a){if(has(S.bm,a.id))used+=a.cost});
+JOBS.forEach(function(a){if(has(S.jobs,a.id))used+=a.cost});
+used+=S.sights.length;
+return {used:used,left:BUDGET-used,over:Math.max(0,used-BUDGET),hc:hc,cons:cons};
+}
+
+function update(){
+var r=calc();
+allSliders().forEach(function(s){
+var v=S.sl[s.id],me=S.me[s.id];
+if(v>me){v=S.sl[s.id]=me}
+$('sl_'+s.id).value=v;$('sv_'+s.id).textContent=v+' / 10';$('sc_'+s.id).textContent=(v*s.cost)+' pts';
+$('me_'+s.id).value=me;$('mv_'+s.id).textContent=me;
+var cp=$('cap_'+s.id);cp.textContent=(flash[s.id]?'Capped. ':'')+s.cap;cp.classList.toggle('hit',!!flash[s.id]||v===me);
+});
+$('height').value=S.h;$('hVal').textContent=S.h+' cm';$('hCost').textContent=r.hc+' pts';
+document.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',has(S[b.dataset.k],b.dataset.id)?'true':'false')});
+$('pname').value=S.name;
+$('cons').innerHTML=r.cons.map(function(c){return '<div class="surcharge"><b>Contradiction surcharge +'+c.c+'</b>'+esc(c.t)+'. '+esc(c.n)+'</div>'}).join('');
+var m=$('meter');m.classList.toggle('over',r.over>0);
+$('mUsed').textContent=r.used+' / '+BUDGET+' spent';
+$('mLeft').textContent=r.over>0?'-'+r.over:r.left;
+$('mFill').style.width=Math.min(100,Math.max(0,r.used/BUDGET*100))+'%';
+var note=r.over>0?'Over budget. Put something back. Not the dog.':(r.left===0?'Spent to the last point.':'Every trait costs something.');
+$('mNote').textContent=note;
+$('goNote').textContent=r.over>0?'Over budget by '+r.over+'. The factory said sure and is already sweating.':'Within budget. For now.';
+}
+
+function topSlider(){
+var best=null;
+SL.forEach(function(s){if(!best||S.sl[s.id]>S.sl[best.id])best=s});
+return best;
+}
+
+function verdict(r){
+if(r.over>0){
+var N=Math.round(2*Math.pow(1.3,r.over));
+return {cls:'',stamp:'DOES NOT EXIST',body:'Over budget by '+r.over+' point'+(r.over>1?'s':'')+'. The factory filled the gap with wishful thinking and a motivational quote. This partner is not available in Singapore, Malaysia or anywhere with a postal code.',odds:N>8100000000?'Odds of meeting one: fewer than 1 in 8 billion. Statistically, no one.':'Odds of meeting one: 1 in '+N.toLocaleString('en-US')+'.'};
+}
+if(r.left>=10){
+return {cls:'human',stamp:'CERTIFIED HUMAN',body:'You left '+r.left+' points unspent. That is room for a real person to be themselves, including in ways you did not order. They exist. They may already be in your contacts, on read. Reply.',odds:'Odds of meeting one: 1 in 3. Go outside.'};
+}
+return {cls:'almost',stamp:'ALMOST REAL',body:'Fits the budget, but every point is spoken for, so there is no room for them to be anyone you did not order. Quirks you did not choose will arrive around month three, free of charge.',odds:'Odds of meeting one: 1 in 40, plus surprises.'};
+}
+
+function jobsNote(){return S.jobs.length>=3?' Note: they were also hired for '+S.jobs.length+' jobs left vacant by a previous tenant. Unpaid. Great for the CV.':''}
+function pettyPct(){return Math.min(85,40+S.sights.length*6)}
+function summary(r,v){
+var nm=S.name.trim()||'Unnamed partner';
+var top=topSlider();
+var out=['BUILD-A-PARTNER SPEC SHEET','Model: '+nm+' Mk.'+r.used+', the '+top.label+' Edition','Verdict: '+v.stamp,v.odds,'Budget: '+r.used+' / '+BUDGET+' points',''];
+if(S.ac.length){out.push('Accessories: '+AC.filter(function(a){return has(S.ac,a.id)}).map(function(a){return a.label}).join('; '))}
+if(S.bm.length){out.push('Benchmarked against the reference model: '+BM.filter(function(a){return has(S.bm,a.id)}).map(function(a){return a.label}).join('; '))}
+if(S.jobs.length){out.push('Unpaid jobs: '+JOBS.filter(function(a){return has(S.jobs,a.id)}).map(function(a){return a.label}).join('; '))}
+var w2=WHY.filter(function(a){return has(S.why,a.id)})[0];if(w2)out.push('Reason for purchase: '+w2.label+'. '+w2.note);
+SIGHTS.filter(function(a){return has(S.sights,a.id)}).forEach(function(a){out.push('I saw '+a.saw+'. I wished I thought: '+a.wish+' But all I thought was: '+a.thought)});
+out.push('','Built at Build-a-Partner. Real partners are not configurable. They come with their own spec sheet. Ask to read it.');
+return out.join('\n');
+}
+
+function renderSheet(){
+var r=calc(),v=verdict(r),nm=S.name.trim()||'Unnamed partner',top=topSlider();v.body+=jobsNote();
+var batch='BATCH '+(String(r.used*37+S.ac.length*11).padStart(5,'0'));
+var specs=allSliders().map(function(s){var val=S.sl[s.id],me=S.me[s.id];return '<div class="spec"><span>'+s.label+'</span><span class="t"><i style="width:'+(val*10)+'%"></i><b style="left:calc('+(me*10)+'% - 1.5px)"></b></span><span class="n">'+val+'</span></div>'}).join('')+
+'<div class="spec"><span>Original</span><span class="t"><i style="width:0%"></i></span><span class="n">0</span></div>'+
+'<div class="spec"><span>Listed height</span><span class="t"><i style="width:'+Math.round((S.h-150)*2)+'%"></i></span><span class="n">'+S.h+'</span></div>';
+var cons=r.cons.length?'<div class="sec"><h3>Known contradictions</h3><ul class="list">'+r.cons.map(function(c){return '<li><b>'+esc(c.t)+'</b>'+esc(c.n)+'</li>'}).join('')+'</ul></div>':'';
+var acc=S.ac.length?'<div class="sec"><h3>Accessories included</h3><ul class="list">'+AC.filter(function(a){return has(S.ac,a.id)}).map(function(a){return '<li>'+esc(a.label)+'</li>'}).join('')+'</ul></div>':'';
+var bmSec=S.bm.length?'<div class="sec"><h3>Benchmarked against the reference model</h3><ul class="list">'+BM.filter(function(a){return has(S.bm,a.id)}).map(function(a){return '<li>'+esc(a.label)+'</li>'}).join('')+'</ul></div>':'';
+var jobSec=S.jobs.length?'<div class="sec"><h3>Job description, unpaid</h3><ul class="list">'+JOBS.filter(function(a){return has(S.jobs,a.id)}).map(function(a){return '<li>'+esc(a.label)+'</li>'}).join('')+'</ul><p class="aside">Reference model status: still on file.'+(has(S.jobs,'jH')?' Last checked: this morning.':'')+'</p></div>':'';
+var logSec='';
+if(S.sights.length){
+var pp=pettyPct();
+logSec='<div class="sec"><h3>Thought log</h3><ul class="list">'+SIGHTS.filter(function(a){return has(S.sights,a.id)}).map(function(a){return '<li class="thought"><span class="lg">I saw</span>'+esc(a.saw)+'.<span class="lg">I wished I thought</span>&ldquo;'+esc(a.wish)+'&rdquo;<span class="lg">But all I thought was</span>'+esc(a.thought)+'</li>'}).join('')+'</ul>'+
+'<div class="fuel"><div class="fl"><span>Precise pettiness '+pp+'%</span><span>Appreciation '+(100-pp)+'%</span></div><div class="t"><i style="width:'+pp+'%"></i></div><p class="aside">Fuel mix: highly efficient. Letting go is lovely. This also works.</p></div></div>';
+}
+var wy=WHY.filter(function(a){return has(S.why,a.id)})[0];
+var whySec='<div class="sec"><h3>Reason for purchase</h3><ul class="list"><li><b>'+(wy?esc(wy.label):'Not declared')+'</b>'+(wy?esc(wy.note):'Customs will ask again later, probably at 2am.')+'</li></ul></div>';
+var owes=[];
+allSliders().forEach(function(s){if(S.sl[s.id]>=7)owes.push({t:s.label+' at '+S.sl[s.id],o:s.owe})});
+owes.push({t:'Original, locked at 0',o:'say yes to the airport proposal. It will be exactly like the film.'});
+AC.forEach(function(a){if(has(S.ac,a.id))owes.push({t:a.label,o:a.owe})});
+BM.forEach(function(a){if(has(S.bm,a.id))owes.push({t:a.label,o:a.owe})});
+var terms='<div class="sec"><h3>Terms of ownership: what you owe in return</h3><ul class="list terms">'+(owes.length?owes.slice(0,8).map(function(o){return '<li><b>'+esc(o.t)+'</b>In return, you must '+esc(o.o)+'</li>'}).join(''):'<li>Nothing. Suspicious. Everyone asks for something.</li>')+'</ul></div>';
+$('sheet').innerHTML=
+'<div class="hd"><div><div class="k">Spec sheet &middot; Model</div><h2 id="rTitle">'+esc(nm)+' Mk.'+r.used+'</h2><div class="k" style="margin-top:6px">The '+esc(top.label)+' Edition</div></div><div class="batch">'+batch+'<br>NOT FOR RESALE</div></div>'+
+'<div class="body">'+
+'<div class="verdict '+v.cls+'"><div class="stamp">'+v.stamp+'</div><p>'+v.body+'</p><div class="odds">'+v.odds+'</div></div>'+
+'<div class="sec"><h3>Specifications</h3><div class="specs">'+specs+'</div><p class="aside">Red tick: you. Nobody is allowed past it. Original is locked at 0 (Template: Standard Romance v1, with airport, rain and a run).</p></div>'+cons+acc+bmSec+jobSec+logSec+whySec+terms+
+'<div class="fine"><div class="barcode" aria-hidden="true"></div><p><strong>Fine print.</strong> Real partners are not configurable. They arrive with their own spec sheet, a few quirks you did not choose and a list of terms for you. Ask to read it. Then offer yours. A partner is not a rebuttal. They keep leaving the courtroom to make tea.</p></div>'+
+'</div>';
+return summary(r,v);
+}
+
+var lastText='';
+function assemble(){
+var r=calc(),top=topSlider(),line=$('line'),log=$('lineLog');
+$('result').hidden=true;$('copyBox').hidden=true;
+$('go').disabled=true;line.hidden=false;log.innerHTML='';
+var msgs=['Warming up the workshop. Smells like fresh ambition.','Stuffing in '+S.sl[top.id]+' parts '+top.label.toLowerCase()+'. Checking it stays below your level.','Sourcing "Original". Out of stock. Substituting: airport scene.'];
+if(has(S.ac,'noExes'))msgs.push('Removing the ex. All of them.');
+r.cons.forEach(function(c){msgs.push('Resolving contradiction: '+c.t+'.')});
+if(S.bm.length||S.jobs.length)msgs.push('Loading the reference model. Benchmarking.');
+if(has(S.jobs,'jH'))msgs.push('Checking how the reference model is doing. Do not look. Looked.');
+if(S.why.length)msgs.push('Customs is reading your reason for purchase. Customs is being very quiet about it.');
+if(S.sights.length)msgs.push('Drafting '+S.sights.length+' thought'+(S.sights.length>1?'s':'')+' you wished you had.');
+msgs.push('Checking whether this person exists. Consulting the dating apps. Consulting the dating apps again.');
+var i=0;
+function next(){
+if(i<msgs.length){var li=document.createElement('li');li.textContent=msgs[i++];log.appendChild(li);setTimeout(next,reduce?0:650)}
+else{
+lastText=renderSheet();
+line.hidden=true;$('result').hidden=false;$('go').disabled=false;
+$('result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+}
+line.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+next();
+}
+
+function bind(){
+document.addEventListener('input',function(e){
+var t=e.target;
+if(t.id==='height'){S.h=+t.value;update()}
+else if(t.id&&t.id.indexOf('sl_')===0){var id=t.dataset.id,v=+t.value;flash[id]=false;if(v>S.me[id]){v=S.me[id];flash[id]=true}S.sl[id]=v;update()}
+else if(t.id&&t.id.indexOf('me_')===0){var i2=t.dataset.id;S.me[i2]=+t.value;flash[i2]=false;if(S.sl[i2]>S.me[i2]){S.sl[i2]=S.me[i2];flash[i2]=true}update()}
+else if(t.id==='pname'){S.name=t.value}
+});
+document.addEventListener('click',function(e){
+var b=e.target.closest&&e.target.closest('.chip');
+if(b){var k=b.dataset.k,id=b.dataset.id,i=S[k].indexOf(id);if(k==='why'){S.why=i>-1?[]:[id]}else if(i>-1)S[k].splice(i,1);else S[k].push(id);update();return}
+if(e.target.closest&&e.target.closest('#go')){assemble();return}
+if(e.target.closest&&e.target.closest('#again')){$('result').hidden=true;$('copyBox').hidden=true;$('builder').scrollIntoView({behavior:reduce?'auto':'smooth'});window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+if(e.target.closest&&e.target.closest('#copy')){
+var btn=$('copy');
+var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy spec sheet'},1800)};
+var fallback=function(){var box=$('copyBox');box.value=lastText;box.hidden=false;box.focus();box.select();btn.textContent='Select and copy below'};
+try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback)}else fallback()}catch(err){fallback()}
+}
+});
+}
+
+function start(d){
+var saved=d&&d.S;
+S=JSON.parse(JSON.stringify(DEF));
+if(saved){
+if(saved.sl)for(var k in S.sl){if(typeof saved.sl[k]==='number')S.sl[k]=saved.sl[k]}
+if(saved.me)for(var k2 in S.me){if(typeof saved.me[k2]==='number')S.me[k2]=saved.me[k2]}
+if(typeof saved.h==='number')S.h=saved.h;
+if(Array.isArray(saved.ac))S.ac=saved.ac.filter(function(x){return AC.some(function(a){return a.id===x})});
+if(Array.isArray(saved.bm))S.bm=saved.bm.filter(function(x){return BM.some(function(a){return a.id===x})});
+if(Array.isArray(saved.jobs))S.jobs=saved.jobs.filter(function(x){return JOBS.some(function(a){return a.id===x})});
+if(Array.isArray(saved.why))S.why=saved.why.filter(function(x){return WHY.some(function(a){return a.id===x})}).slice(0,1);
+if(Array.isArray(saved.sights))S.sights=saved.sights.filter(function(x){return SIGHTS.some(function(a){return a.id===x})});
+if(typeof saved.name==='string')S.name=saved.name;
+}
+buildControls();bind();update();
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return {S:S}});
+}
+var hot0=window.claude&&window.claude.hot;
+if(hot0&&hot0.ready)hot0.ready(start);else start({});
+})();
+</script>
+</body>
+</html>
